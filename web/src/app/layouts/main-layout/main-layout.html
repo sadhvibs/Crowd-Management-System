@@ -1,7 +1,31 @@
-<header>
-    <nav>
-        <a routerLink="dashboard" routerLinkActive="active">Overview</a>
-        <a routerLink="crowd-entries" routerLinkActive="active">Crowd Entries</a>
-    </nav>
-</header> 
-    
+<div class="app-layout">
+    <div class="left-nav">
+        <div class="logo-container">
+            <img src="/assets/images/logo.svg" alt="Logo" class="logo" />
+        </div>
+
+        <nav class="navigation">
+            <a routerLink="/dashboard/overview" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <img src="/assets/icons/Vector.svg" alt="Overview Icon" class="icon" /> 
+                <span>Overview</span>
+            </a>
+
+            <a routerLink="/dashboard/crowd-entries" routerLinkActive="active">
+                <img src="/assets/icons/Layer 2.svg" alt="Crowd Entries Icon" class="icon" />
+                <span>Crowd Entries</span>
+            </a>
+        </nav>
+
+        <div class="left-nav-footer">
+            <button type="button" (click)="logout()">
+                <img src="/assets/icons/logout.svg" alt="Logout Icon" class="icon" />
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </div>
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+
+</div>

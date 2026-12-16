@@ -1,0 +1,161 @@
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.left-nav {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px 20px;
+    color: #ffffff;
+    background-image: url("/assets/images/nav-bg.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    margin-bottom: 48px;
+
+    .logo {
+        max-height: 55px;
+        object-fit: contain;
+    }
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+        min-height: 46px;
+        padding: 0 14px;
+        text-decoration: none;
+        font-size: 16px;
+        color: #ffffff;
+        font-weight: 500;
+        border-radius: 4px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        &.active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    }
+}
+
+.left-nav-footer {
+    margin-top: auto;
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 14px;
+        border: none;
+        background: transparent;
+        color: #ffffff;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        font-size: 16px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+    }
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 30px;
+    overflow-x: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .left-nav {
+        width: 210px;
+        min-width: 210px;
+        padding: 22px 12px;
+    }
+
+    .logo-container {
+        margin-bottom: 35px;
+
+        .logo {
+            width: 145px;
+        }
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .left-nav {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 14px;
+    }
+
+    .logo-container {
+        margin-bottom: 16px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        gap: 8px;
+
+        a {
+            flex: 1;
+            justify-content: center;
+            gap: 7px;
+            padding: 0 8px;
+            font-size: 12px;
+        }
+    }
+
+    .left-nav-footer {
+        margin-top: 12px;
+        padding-top: 10px;
+
+        button {
+            justify-content: center;
+        }
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+}
