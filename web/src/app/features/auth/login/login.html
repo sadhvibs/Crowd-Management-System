@@ -1,1 +1,57 @@
-<p>login works!</p>
+<div class="login-container">
+    <div class="login-content">
+        <div class="welcome-text">
+            Welcome to the <br>
+            Crowd Management System
+        </div>
+        <div class="form-container">
+            <div class="form-header">
+                <img src="/assets/images/logo.svg" alt="Logo" class="logo" />
+            </div>
+
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <mat-form-field appearance="outline">
+                    <mat-label>Email ID / Login ID</mat-label>
+
+                    <input matInput type="text" formControlName="username" autocomplete="username"
+                        placeholder="Enter your email or login ID" />
+
+                    @if (loginForm.controls.username.hasError('required')
+                    && loginForm.controls.username.touched) {
+                    <mat-error>Login ID is required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Password</mat-label>
+
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+                        autocomplete="current-password" placeholder="Enter your password" />
+
+                    <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword"
+                        [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+                        <mat-icon>
+                            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                        </mat-icon>
+                    </button>
+
+                    @if (loginForm.controls.password.hasError('required')
+                    && loginForm.controls.password.touched) {
+                    <mat-error>Password is required</mat-error>
+                    }
+                </mat-form-field>
+
+                @if (loginError) {
+                <p class="error-message" role="alert">
+                    {{ loginError | titlecase }}
+                </p>
+                }
+
+                <button class="submit-btn" type="submit" [disabled]="isLoading">
+                    {{ isLoading ? 'Logging in...' : 'Login' }}
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
