@@ -1,0 +1,14 @@
+<div class="stat-card">
+  <div class="stat-info">
+    <p class="stat-title">{{ title }}</p>
+
+    <div class="stat-value">
+      <h2>{{ value }}</h2>
+      <span *ngIf="unit">{{ unit }}</span>
+    </div>
+  </div>
+
+  <div class="stat-icon">
+    {{ icon }}
+  </div>
+</div>

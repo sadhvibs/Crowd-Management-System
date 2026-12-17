@@ -1,0 +1,16 @@
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: max-content;
+  min-width: 100%;
+  white-space: nowrap;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 16px 24px;
+}

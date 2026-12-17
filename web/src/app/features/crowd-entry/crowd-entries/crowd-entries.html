@@ -1,1 +1,59 @@
-<p>crowd-entries works!</p>
+<div class="entries-container">
+    <h2>Overview</h2>
+    <div class="table-wrapper">
+
+        <table mat-table [dataSource]="entries">
+
+            <ng-container matColumnDef="personName">
+                <th mat-header-cell *matHeaderCellDef> Name </th>
+                <td mat-cell *matCellDef="let entry">
+                    {{ entry.personName || 'Unknown' }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="gender">
+                <th mat-header-cell *matHeaderCellDef> Sex </th>
+                <td mat-cell *matCellDef="let entry">
+                    {{ entry.gender || '--' }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="entryLocal">
+                <th mat-header-cell *matHeaderCellDef> Entry </th>
+                <td mat-cell *matCellDef="let entry">
+                    {{ entry.entryLocal || '--' }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="exitLocal">
+                <th mat-header-cell *matHeaderCellDef> Exit </th>
+                <td mat-cell *matCellDef="let entry">
+                    {{ entry.exitLocal || '--' }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="dwellMinutes">
+                <th mat-header-cell *matHeaderCellDef> Dwell Time </th>
+                <td mat-cell *matCellDef="let entry">
+                    {{ entry.dwellMinutes }} 
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+            <tr class="mat-mdc-row" *matNoDataRow>
+                <td class="mat-mdc-cell empty-state" [attr.colspan]="displayedColumns.length">
+                    No visitor records found.
+                </td>
+            </tr>
+
+        </table>
+        <mat-paginator [length]="totalRecords" [pageSize]="pageSize" [pageIndex]="currentPage - 1"
+            [pageSizeOptions]="[10, 25, 50, 100]" (page)="onPageChange($event)" showFirstLastButtons>
+        </mat-paginator>
+
+    </div>
+
+</div>

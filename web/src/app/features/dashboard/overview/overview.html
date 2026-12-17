@@ -1,1 +1,29 @@
-<p>overview works!</p>
+<main class="dashboard">
+
+  <section class="stats-container">
+
+    <app-stat-card
+      title="Live Occupancy"
+      [value]="liveOccupancy"
+      icon="👥">
+    </app-stat-card>
+
+    <app-stat-card
+      title="Today's Footfall"
+      [value]="todayFootfall"
+      icon="🚶">
+    </app-stat-card>
+
+    <app-stat-card
+      title="Average Dwell Time"
+      [value]="averageDwellTime"
+      unit="mins"
+      icon="⏱️">
+    </app-stat-card>
+
+  </section>
+
+  <app-occupancy-chart></app-occupancy-chart>
+  <app-demographic-chart></app-demographic-chart>
+
+</main>
